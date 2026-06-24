@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>航空新零售 Offer 策略系统原型</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="topbar" aria-label="主导航">
+        <div class="brand">
+          <span class="brand-mark">AO</span>
+          <span>Air Offer Strategy</span>
+        </div>
+        <div class="nav-actions">
+          <a href="#migration">迁移兼容</a>
+          <a href="#builder">新建 Offer</a>
+          <a href="#engine">加载引擎</a>
+        </div>
+      </nav>
+
+      <section class="hero-grid">
+        <div>
+          <p class="eyebrow">航空公司新零售转型 / 产品规则库演进</p>
+          <h1>面向动态打包与精细化营销的 Offer 策略系统</h1>
+          <p class="hero-copy">
+            将旧系统中的分层、货架和产品中心能力，统一演进为可复用的 Offer 实体、产品单元、规则包和促销策略，
+            支撑机票、辅营、会员权益与渠道政策的统一编排。
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#builder">开始创建 Offer</a>
+            <a class="secondary-button" href="#blueprint">查看系统蓝图</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="关键指标">
+          <div class="panel-title">
+            <span>目标态能力</span>
+            <strong>Offer Engine</strong>
+          </div>
+          <div class="metric-row">
+            <div>
+              <span class="metric">4</span>
+              <span class="metric-label">策略域</span>
+            </div>
+            <div>
+              <span class="metric">3</span>
+              <span class="metric-label">旧域映射</span>
+            </div>
+            <div>
+              <span class="metric">1</span>
+              <span class="metric-label">统一实体</span>
+            </div>
+          </div>
+          <p class="status-pill">当前阶段：规则库向 Offer 实体演进</p>
+        </aside>
+      </section>
+    </header>
+
+    <main>
+      <section class="section" id="blueprint">
+        <div class="section-heading">
+          <p class="eyebrow">Blueprint</p>
+          <h2>从产品规则库到 Offer 策略系统</h2>
+          <p>
+            依据图片中的新旧系统关系，将原有产品内容、适用条件、促销政策、产品索引和 4P 能力沉淀为策略中台。
+          </p>
+        </div>
+
+        <div class="blueprint">
+          <article class="domain-card new-domain">
+            <span class="domain-tag">新系统</span>
+            <h3>Offer 策略域</h3>
+            <div class="pill-group">
+              <span>促销政策</span>
+              <span>4P</span>
+              <span>产品索引</span>
+              <span>产品单元列表</span>
+            </div>
+            <p>用统一的 offer-策略聚合商业产品单元和产品包单元，形成可发布、可追踪、可复用的策略资产。</p>
+          </article>
+
+          <article class="domain-card">
+            <span class="domain-tag">业务对象</span>
+            <h3>商业产品单元</h3>
+            <ul>
+              <li>产品索引：航段、舱位、客群、渠道</li>
+              <li>适用条件：日期、会员等级、库存状态</li>
+              <li>促销承载：立减、折扣、权益兑换</li>
+            </ul>
+          </article>
+
+          <article class="domain-card">
+            <span class="domain-tag">规则集合</span>
+            <h3>Offer 产品包单元</h3>
+            <ul>
+              <li>规则包：价格、库存、可售、互斥</li>
+              <li>标签包：高价值旅客、亲子、商务差旅</li>
+              <li>适用条件：场景、旅程、渠道组合</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="flow-board" aria-label="系统演进流程">
+          <div class="flow-node legacy">旧：分层 / 货架 / 产品中心</div>
+          <div class="flow-arrow">映射兼容</div>
+          <div class="flow-node rules">规则驱动 + 产品索引</div>
+          <div class="flow-arrow">新建</div>
+          <div class="flow-node engine">Shopping Offer Engine</div>
+          <div class="flow-arrow">加载</div>
+          <div class="flow-node publish">Offer 实体发布</div>
+        </div>
+      </section>
+
+      <section class="section split" id="builder">
+        <div class="section-heading compact">
+          <p class="eyebrow">Create Offer</p>
+          <h2>新建 Offer 向导</h2>
+          <p>以“策略目标 - 产品单元 - 规则包 - 试算发布”的路径创建航空零售 Offer。</p>
+        </div>
+
+        <div class="wizard" aria-label="新建 Offer 步骤">
+          <div class="steps" role="tablist" aria-label="Offer 新建步骤">
+            <button class="step is-active" data-step="0" role="tab" aria-selected="true">1. 选择目标</button>
+            <button class="step" data-step="1" role="tab" aria-selected="false">2. 编排产品</button>
+            <button class="step" data-step="2" role="tab" aria-selected="false">3. 配置规则</button>
+            <button class="step" data-step="3" role="tab" aria-selected="false">4. 发布校验</button>
+          </div>
+
+          <div class="step-panel is-active" data-panel="0">
+            <h3>策略目标</h3>
+            <div class="form-grid">
+              <label>
+                Offer 名称
+                <input value="暑运亲子行李权益包" />
+              </label>
+              <label>
+                业务目标
+                <select>
+                  <option>提升辅营收入</option>
+                  <option>拉新促活</option>
+                  <option>库存消化</option>
+                  <option>会员权益运营</option>
+                </select>
+              </label>
+              <label>
+                投放渠道
+                <select>
+                  <option>官网 + App + 小程序</option>
+                  <option>OTA</option>
+                  <option>机场柜台</option>
+                  <option>企业客户渠道</option>
+                </select>
+              </label>
+              <label>
+                目标客群
+                <input value="2 成人 + 1 儿童家庭旅客" />
+              </label>
+            </div>
+          </div>
+
+          <div class="step-panel" data-panel="1">
+            <h3>产品单元编排</h3>
+            <div class="offer-unit-grid">
+              <article class="unit-card selected">
+                <span>核心</span>
+                <h4>机票产品内容</h4>
+                <p>航线：SHA - CKG；舱位：经济舱；旅行期：暑运高峰。</p>
+              </article>
+              <article class="unit-card selected">
+                <span>辅营</span>
+                <h4>额外行李 10kg</h4>
+                <p>支持随票售卖、订单后加购和会员权益兑换。</p>
+              </article>
+              <article class="unit-card">
+                <span>权益</span>
+                <h4>优先登机</h4>
+                <p>对高价值旅客自动推荐，库存不足时降级展示。</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="step-panel" data-panel="2">
+            <h3>规则包与促销政策</h3>
+            <div class="rule-list" id="ruleList">
+              <div class="rule-item">
+                <strong>适用条件</strong>
+                <span>提前 7 天购票，且订单含儿童旅客</span>
+              </div>
+              <div class="rule-item">
+                <strong>促销政策</strong>
+                <span>行李包 8 折，会员积分可抵扣 20%</span>
+              </div>
+              <div class="rule-item">
+                <strong>互斥规则</strong>
+                <span>不可与三件打折、五件打八折同时使用</span>
+              </div>
+            </div>
+            <button class="inline-button" id="addRuleButton">添加一条示例规则</button>
+          </div>
+
+          <div class="step-panel" data-panel="3">
+            <h3>发布前校验</h3>
+            <div class="checklist">
+              <label><input type="checkbox" checked /> 产品索引已命中目标航线</label>
+              <label><input type="checkbox" checked /> 促销政策与互斥规则无冲突</label>
+              <label><input type="checkbox" checked /> 旧系统映射已完成兼容校验</label>
+              <label><input type="checkbox" /> 沙箱试算通过，等待业务审批</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="migration">
+        <div class="section-heading">
+          <p class="eyebrow">Migration</p>
+          <h2>旧系统能力映射与兼容策略</h2>
+          <p>以“先映射、再抽象、后统一发布”的方式降低新旧系统切换风险。</p>
+        </div>
+
+        <div class="migration-layout">
+          <div class="legacy-column">
+            <h3>旧域</h3>
+            <button class="legacy-source is-active" data-source="layer">分层</button>
+            <button class="legacy-source" data-source="shelf">货架</button>
+            <button class="legacy-source" data-source="product">产品中心</button>
+          </div>
+
+          <div class="mapping-panel">
+            <div class="mapping-header">
+              <span>映射兼容</span>
+              <strong id="mappingTitle">分层策略迁移</strong>
+            </div>
+            <div class="mapping-grid" id="mappingGrid"></div>
+          </div>
+
+          <div class="target-column">
+            <h3>新域</h3>
+            <div class="target-card">Offer 实体</div>
+            <div class="target-card">适用条件</div>
+            <div class="target-card">促销政策</div>
+            <div class="target-card">规则包</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section split" id="engine">
+        <div class="section-heading compact">
+          <p class="eyebrow">Engine</p>
+          <h2>Shopping Offer Engine 加载逻辑</h2>
+          <p>承接新建 offer 实体，并按不同加载器完成上线、预热、仿真和灰度。</p>
+        </div>
+
+        <div class="engine-grid">
+          <article class="engine-card active">
+            <span class="loader-status">运行中</span>
+            <h3>新建 Offer 实体</h3>
+            <p>生成统一 offerId、版本号、策略快照和审批状态。</p>
+            <progress max="100" value="84">84%</progress>
+          </article>
+          <article class="engine-card">
+            <span class="loader-status">待执行</span>
+            <h3>分层加载逻辑</h3>
+            <p>将旧分层客群与新标签包、适用条件进行匹配。</p>
+            <progress max="100" value="46">46%</progress>
+          </article>
+          <article class="engine-card">
+            <span class="loader-status">预热中</span>
+            <h3>货架加载逻辑</h3>
+            <p>生成渠道货架展示位、排序权重和推荐素材。</p>
+            <progress max="100" value="62">62%</progress>
+          </article>
+          <article class="engine-card">
+            <span class="loader-status">仿真</span>
+            <h3>其他旧域加载逻辑</h3>
+            <p>承载未完全改造能力，逐步抽象为规则资产。</p>
+            <progress max="100" value="31">31%</progress>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Operation</p>
+          <h2>策略运营看板</h2>
+        </div>
+        <div class="ops-grid">
+          <article>
+            <span class="ops-number">128</span>
+            <p>可复用规则包</p>
+          </article>
+          <article>
+            <span class="ops-number">36</span>
+            <p>上线中 Offer</p>
+          </article>
+          <article>
+            <span class="ops-number">12</span>
+            <p>迁移待处理项</p>
+          </article>
+          <article>
+            <span class="ops-number">96.4%</span>
+            <p>试算通过率</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
